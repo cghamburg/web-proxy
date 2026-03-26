@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>Proxy</title>
+	<meta name="robots" content="noindex, nofollow" />
+	<script src="baremux/index.js"></script>
+	<script src="uv/uv.bundle.js"></script>
+	<script src="uv/uv.config.js"></script>
+	<style>
+		* { margin: 0; padding: 0; box-sizing: border-box; }
+		body {
+			font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+			background: #0f1117;
+			color: #e1e4e8;
+			min-height: 100vh;
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			justify-content: center;
+			padding: 2rem;
+		}
+		.container { max-width: 600px; width: 100%; }
+		h1 {
+			font-size: 1.5rem;
+			font-weight: 300;
+			margin-bottom: 1.5rem;
+			color: #8b949e;
+			text-align: center;
+		}
+		#uv-form {
+			display: flex;
+			margin-bottom: 2rem;
+		}
+		#uv-address {
+			flex: 1;
+			padding: 0.75rem 1rem;
+			background: #161b22;
+			border: 1px solid #30363d;
+			border-radius: 8px;
+			color: #e1e4e8;
+			font-size: 1rem;
+			outline: none;
+			transition: border-color 0.2s;
+		}
+		#uv-address:focus { border-color: #58a6ff; }
+		#uv-address::placeholder { color: #484f58; }
+		.links {
+			display: grid;
+			grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+			gap: 0.75rem;
+		}
+		.link {
+			display: flex;
+			align-items: center;
+			gap: 0.75rem;
+			padding: 0.75rem 1rem;
+			background: #161b22;
+			border: 1px solid #30363d;
+			border-radius: 8px;
+			color: #e1e4e8;
+			text-decoration: none;
+			cursor: pointer;
+			transition: border-color 0.2s, background 0.2s;
+			font-size: 0.95rem;
+		}
+		.link:hover { border-color: #58a6ff; background: #1c2129; }
+		.link img {
+			width: 20px;
+			height: 20px;
+			border-radius: 4px;
+		}
+		#uv-error { color: #f85149; margin-bottom: 1rem; text-align: center; }
+		#uv-error-code { color: #f85149; font-size: 0.8rem; text-align: center; }
+		#uv-frame {
+			display: none;
+			position: fixed;
+			top: 0; left: 0;
+			width: 100vw;
+			height: 100vh;
+			border: none;
+			z-index: 100;
+			background: #fff;
+		}
+		.back-btn {
+			display: none;
+			position: fixed;
+			top: 8px;
+			right: 8px;
+			z-index: 200;
+			padding: 6px 14px;
+			background: #21262d;
+			border: 1px solid #30363d;
+			border-radius: 6px;
+			color: #e1e4e8;
+			cursor: pointer;
+			font-size: 0.85rem;
+		}
+		.back-btn:hover { background: #30363d; }
+	</style>
+</head>
+<body>
+	<div class="container">
+		<h1>Web Proxy</h1>
+		<form id="uv-form">
+			<input
+				id="uv-search-engine"
+				value="https://www.google.com/search?q=%s"
+				type="hidden"
+			/>
+			<input id="uv-address" type="text" placeholder="Enter URL or search..." autofocus />
+		</form>
+		<p id="uv-error"></p>
+		<pre id="uv-error-code"></pre>
+		<div class="links" id="quick-links"></div>
+	</div>
+	<iframe id="uv-frame"></iframe>
+	<button class="back-btn" id="back-btn">Close</button>
+	<script src="register-sw.js"></script>
+	<script src="search.js"></script>
+	<script src="index.js"></script>
+</body>
+</html>
